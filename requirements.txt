@@ -1,0 +1,30 @@
+# --- Core PDF + image stack ---
+PyMuPDF>=1.24.0
+pdfplumber>=0.11.0
+pypdf>=4.2.0
+pdf2image>=1.17.0
+Pillow>=10.2.0
+numpy>=1.26.0
+opencv-python-headless>=4.9.0
+
+# --- OCR engines (each is optional at runtime; pipeline detects what's installed) ---
+pytesseract>=0.3.10            # Tesseract (requires the Tesseract binary on PATH)
+easyocr>=1.7.1                 # CRAFT + CRNN, GPU-friendly
+paddleocr>=2.7.0.3             # PP-OCRv4, current SOTA on many benchmarks
+paddlepaddle>=2.6.0            # CPU build; swap to paddlepaddle-gpu if you have CUDA
+python-doctr[torch]>=0.8.1     # End-to-end document OCR (Mindee)
+transformers>=4.40.0           # For TrOCR (Microsoft) handwritten / printed
+torch>=2.2.0                   # Backbone for TrOCR / docTR / EasyOCR
+torchvision>=0.17.0
+surya-ocr>=0.6.0               # Surya: SOTA layout + reading-order OCR
+
+# --- Quality / utilities ---
+rapidfuzz>=3.6.0               # similarity scoring for cross-engine ensemble
+langdetect>=1.0.9              # detect language post-OCR
+tqdm>=4.66.0
+python-magic-bin>=0.4.14; sys_platform == "win32"
+python-magic>=0.4.27; sys_platform != "win32"
+
+# --- UI ---
+streamlit>=1.33.0
+streamlit-pdf-viewer>=0.0.14

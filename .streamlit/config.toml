@@ -1,0 +1,5 @@
+[server]
+maxUploadSize = 500   # MB; default is 200
+
+[theme]
+base = "light"
